@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: postgres-substitutiva-arqobj-local
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: substitutivadb
+      POSTGRES_USER: usuario
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no ambiente}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U usuario -d substitutivadb"]
+      interval: 3s
+      timeout: 5s
+      retries: 15
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - substitutiva-arqobj-postgres-local:/var/lib/postgresql
+volumes:
+  substitutiva-arqobj-postgres-local:
