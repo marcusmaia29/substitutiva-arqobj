@@ -56,3 +56,6 @@ O push em `main` compila, testa, publica a imagem `marcusmaia2909/substitutiva-a
 A porta pública 8080 é reaproveitada, enquanto a aplicação usa 8085 internamente. A API anterior da PF fica parada para liberar essa porta, mantendo seu container e banco. Não execute simultaneamente os dois pipelines nessa porta.
 
 Não versionar credenciais, arquivos PEM ou `.env.local`.
+
+Frontend publicado: https://pf-projsoft-front.vercel.app. A Vercel acompanha a branch main deste repositório, com raiz em frontend.
+
