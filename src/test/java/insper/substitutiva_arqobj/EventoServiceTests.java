@@ -1,6 +1,6 @@
 package insper.substitutiva_arqobj;
 
-import insper.substitutiva_arqobj.item.*;
+import insper.substitutiva_arqobj.evento.*;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -13,15 +13,17 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class ItemServiceTests {
-    @Mock ItemRepository repository;
-    @InjectMocks ItemService service;
+class EventoServiceTests {
+    @Mock
+    EventoRepository repository;
+    @InjectMocks
+    EventoService service;
 
     @Test void criarResetaIdEUsaRepository() {
-        Item item = new Item(); item.setId(99L); item.setNome("Exemplo");
-        when(repository.save(item)).thenReturn(item);
-        assertSame(item, service.criar(item)); assertNull(item.getId());
-        verify(repository).save(item);
+        Evento evento = new Evento(); evento.setId(99L); evento.setNome("Exemplo");
+        when(repository.save(evento)).thenReturn(evento);
+        assertSame(evento, service.criar(evento)); assertNull(evento.getId());
+        verify(repository).save(evento);
     }
     @Test void listarConsultaRepository() {
         when(repository.findAll()).thenReturn(List.of());
@@ -33,8 +35,8 @@ class ItemServiceTests {
         assertEquals(404, failure.getStatusCode().value());
     }
     @Test void atualizarPreservaIdEAlteraCampos() {
-        Item original = new Item(); original.setId(1L);
-        Item dados = new Item(); dados.setId(99L); dados.setNome("Novo"); dados.setDescricao("Descricao");
+        Evento original = new Evento(); original.setId(1L);
+        Evento dados = new Evento(); dados.setId(99L); dados.setNome("Novo"); dados.setDescricao("Descricao");
         when(repository.findById(1L)).thenReturn(Optional.of(original));
         when(repository.save(original)).thenReturn(original);
         var result = service.atualizar(1L, dados);
@@ -42,8 +44,8 @@ class ItemServiceTests {
         assertEquals("Descricao", result.getDescricao()); verify(repository).save(original);
     }
     @Test void excluirRemoveSomenteItemEncontrado() {
-        Item item = new Item(); item.setId(1L);
-        when(repository.findById(1L)).thenReturn(Optional.of(item));
-        service.excluir(1L); verify(repository).delete(item);
+        Evento evento = new Evento(); evento.setId(1L);
+        when(repository.findById(1L)).thenReturn(Optional.of(evento));
+        service.excluir(1L); verify(repository).delete(evento);
     }
 }
