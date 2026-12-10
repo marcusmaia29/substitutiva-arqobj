@@ -2,21 +2,6 @@
 
 Java 25 · Spring Boot 4.1.2 · PostgreSQL · React/Vite · Auth0.
 
-## API de exemplo
-
-`Item` possui `id`, `nome` obrigatório (até 200 caracteres) e `descricao` opcional (até 2000). Estrutura: model `Item`, `ItemRepository`, `ItemService` e `ItemController`.
-
-| Método | Rota | Acesso | Resultado |
-| --- | --- | --- | --- |
-| GET | /itens | Autenticado | 200 |
-| GET | /itens/{id} | Autenticado | 200 ou 404 |
-| POST | /itens | ADMIN | 201 ou 400 |
-| PUT | /itens/{id} | ADMIN | 200, 400 ou 404 |
-| DELETE | /itens/{id} | ADMIN | 204 ou 404 |
-| GET | /actuator/health | Público | 200 se API e banco estão saudáveis |
-
-Sem token válido: 401. Sem ADMIN para alterações: 403. Esta API é um exemplo, não representa os requisitos definitivos do enunciado.
-
 ## Executar localmente
 
 Abra o Docker Desktop. Na raiz, em PowerShell:
