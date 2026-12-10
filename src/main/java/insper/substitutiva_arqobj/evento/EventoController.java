@@ -1,4 +1,4 @@
-package insper.substitutiva_arqobj.item;
+package insper.substitutiva_arqobj.evento;
 
 import java.net.URI;
 import java.util.List;
@@ -9,24 +9,24 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/itens")
-public class ItemController {
-    private final ItemService service;
-    public ItemController(ItemService service) { this.service = service; }
+public class EventoController {
+    private final EventoService service;
+    public EventoController(EventoService service) { this.service = service; }
 
     @GetMapping
-    public List<Item> listar() { return service.listar(); }
+    public List<Evento> listar() { return service.listar(); }
 
     @GetMapping("/{id}")
-    public Item buscar(@PathVariable Long id) { return service.buscar(id); }
+    public Evento buscar(@PathVariable Long id) { return service.buscar(id); }
 
     @PostMapping
-    public ResponseEntity<Item> criar(@Valid @RequestBody Item dados) {
-        Item criado = service.criar(dados);
+    public ResponseEntity<Evento> criar(@Valid @RequestBody Evento dados) {
+        Evento criado = service.criar(dados);
         return ResponseEntity.created(URI.create("/itens/" + criado.getId())).body(criado);
     }
 
     @PutMapping("/{id}")
-    public Item atualizar(@PathVariable Long id, @Valid @RequestBody Item dados) {
+    public Evento atualizar(@PathVariable Long id, @Valid @RequestBody Evento dados) {
         return service.atualizar(id, dados);
     }
 
